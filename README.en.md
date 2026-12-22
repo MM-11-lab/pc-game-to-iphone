@@ -1,10 +1,30 @@
-# PC Game to iPhone
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/banner-en-mobile.jpg">
+  <img src="assets/banner-en.jpg" width="100%" alt="PC Game to iPhone · Bring more PC games to iOS with Codex">
+</picture>
 
-[中文](README.md) · [Skill instructions](SKILL.md) · [Device checklist](references/iphone.md)
+[中文](README.md) · [Install](#install) · [Skill instructions](SKILL.md) · [Device checklist](references/iphone.md)
 
-A Codex skill and standalone Python tools for assessing whether a PC game can run offline on an iPhone. The scanner looks for engine files. The skill then checks which compatible player could read the game data and how to test it on a phone.
+## What if your iPhone player can't open a PC game?
 
-For example, a folder containing `AliceStart.ini`, an AIN script and AFA archives may use AliceSoft System 4. A local web player can host a compatible WebAssembly engine that reads those files. This project supplies a launcher for testing that approach. It cannot execute Windows programs or convert arbitrary games.
+**Codex and this skill can adapt some unsupported PC games for offline play in an app you already have.** Once the game runs locally on your iPhone, you can turn off your computer.
+
+### How we got one Windows game running
+
+RPGViewer couldn't read the game's scripts directly. It could, however, open a local web page. That gave us a way to run a compatible engine inside the same app.
+
+1. **Identify the engine.** The combination of `AliceStart.ini`, an AIN script and AFA archives pointed to AliceSoft System 4.
+2. **Package a compatible runtime.** Codex paired the web build of xsystem4 with the original game data and a local launcher. RPGViewer opened `index.html`, and the engine loaded scripts, artwork and audio on demand.
+3. **Test on a real iPhone.** The first build showed the game but produced no audible music. We added a media playback option and confirmed that music, dialogue progression, saving and loading worked on the phone.
+
+This project turns that workflow into a [reusable launcher builder](scripts/system4_shell.py) for **some System 4 games**. Other games depend on the availability of a compatible engine and the plugins they use. The tools do not run Windows executables.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/guide-en-mobile.png">
+  <img src="assets/guide-en.png" width="100%" alt="Example players include RPGViewer, RenpyReader and XP3Player. Identify the engine, adapt the game and test on a phone.">
+</picture>
+
+<sub>The artwork is illustrative. App icons identify third-party players and belong to their respective owners. No games, runtime binaries, fonts or saves are included. Only use resources you have permission to handle.</sub>
 
 ## Install
 
@@ -18,7 +38,7 @@ cd "$HOME/.agents/skills/pc-game-to-iphone"
 
 Attach a game folder or ZIP to a new conversation and try this prompt.
 
-> $pc-game-to-iphone Check whether this game can run offline on my iPhone. Prefer my existing apps. Explain the evidence before changing any files on the phone.
+> $pc-game-to-iphone My iPhone player can't open this game. Identify its engine and try adapting it for offline play with my existing apps. Preserve my saves and test sound, graphics, saving and loading.
 
 The skill instructions and launcher controls are in Chinese. You can ask Codex to respond in English.
 

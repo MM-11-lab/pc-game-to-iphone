@@ -1,4 +1,6 @@
 interface:
   display_name: "电脑游戏移植到 iPhone"
-  short_description: "识别游戏引擎，优先适配现有播放器，制作离线包并验证音画和存档"
-  default_prompt: "请用 $pc-game-to-iphone 把这个电脑游戏弄到我的 iPhone 上，优先用已有软件离线玩，保留原档并验证。"
+  short_description: "尝试把现有播放器打不开的电脑游戏适配到 iPhone，离线运行并验证"
+  icon_small: "./assets/fox.png"
+  icon_large: "./assets/fox.png"
+  default_prompt: "请用 $pc-game-to-iphone 帮我适配这款手机播放器打不开的电脑游戏，优先用已有软件离线玩，保留存档并验证。"

@@ -1,12 +1,30 @@
-# PC Game to iPhone
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/banner-zh-mobile.jpg">
+  <img src="assets/banner-zh.jpg" width="100%" alt="PC Game to iPhone · 用 Codex 适配原本打不开的游戏">
+</picture>
 
 [English](README.en.md) · [安装](#安装) · [命令行](#命令行) · [真机检查](references/iphone.md)
 
-一个 **Codex 技能**，帮你判断手里的 PC 游戏能否在 iPhone 上离线玩。它先看游戏用什么引擎，再检查手机上的播放器能不能读取剧本、图片和音频。适配成功后，电脑可以关机。
+## iPhone 上的模拟器打不开这款 PC 游戏，怎么办？
 
-例如，一个 Windows 游戏目录里同时有 `AliceStart.ini`、`.ain` 和 `.afa`。这些文件提示它可能使用 AliceSoft System 4。可以让 iPhone 上支持本地网页的播放器加载兼容引擎，再由引擎读取游戏数据。这个仓库提供了用于试验的网页启动器。
+**用 Codex 和这个 Skill，你可以把一些模拟器原本打不开的 PC 游戏，适配成能在 iPhone 上离线玩的版本。** 适配成功后，电脑可以关机。
 
-**兼容性取决于具体游戏和播放器。** 本项目不运行 Windows EXE，不提供游戏、运行时、字体或存档。请只处理有权使用的资源。
+### 我们怎样用 RPGViewer 跑通了 System 4 游戏
+
+我们手里的这款 Windows 游戏用的是 System 4。RPGViewer 无法直接读取它的剧本，却能打开本地网页。这个功能给了我们另一条路。
+
+1. **找出游戏引擎。** Codex 根据 `AliceStart.ini`、`.ain` 和 `.afa` 确认这款游戏使用 AliceSoft System 4。
+2. **让播放器用上兼容引擎。** Codex 把能读取原剧本的 xsystem4 网页版和游戏数据打成离线包。RPGViewer 打开包里的 `index.html`，引擎在手机上按需加载剧情、图片和声音。
+3. **在真机上解决问题。** 第一次试跑有画面却听不到音乐。加入「有声进入」后，真机能听到音乐、推进对白，也能保存和读取进度。
+
+我们把这次的做法整理成了 Skill，也把网页启动器做成了[可复用模板](scripts/system4_shell.py)。目前适用于**部分 System 4 游戏**。其他游戏要看能否找到兼容引擎、所需插件是否可用。工具不会直接运行 Windows EXE。
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/guide-zh-mobile.png">
+  <img src="assets/guide-zh.png" width="100%" alt="播放器示例：RPGViewer、RenpyReader、XP3Player。移植流程：识别引擎、用兼容引擎打包、在真机验证。">
+</picture>
+
+<sub>插画为原创示意。图标仅用于识别第三方播放器，各归原权利人所有。项目不附带游戏、模拟器、运行时、字体或存档。请只使用有权处理的资源。</sub>
 
 ## 安装
 
@@ -19,9 +37,7 @@ git clone https://github.com/MM-11-lab/pc-game-to-iphone.git "$HOME/.agents/skil
 
 在新对话里附上游戏目录或 ZIP，描述希望达到的效果。也可以点名调用。
 
-> $pc-game-to-iphone 先检查这个游戏能不能在 iPhone 上离线玩。优先用我已有的播放器，暂时不要改动手机。
-
-> 帮我做离线包，保留手机上的旧存档。先在电脑上试启动，真机能连上时再验证声音、画面和存读档。
+> $pc-game-to-iphone 这个游戏我手机上的模拟器打不开。帮我查一下它用的引擎，试着做成能在 iPhone 上离线玩的版本。优先用我已有的播放器，保留旧存档，做好后验证音画和存读档。
 
 已装同名技能时先比较版本，避免覆盖个人修改。参见 [Codex 技能目录说明](https://learn.chatgpt.com/docs/build-skills)。
 

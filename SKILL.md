@@ -1,6 +1,6 @@
 ---
 name: pc-game-to-iphone
-description: Evaluate and adapt PC games for offline play on iPhone, including engine detection, local packaging, save preservation and device checks. 用户想把电脑游戏、PC 版游戏或压缩包弄到手机上玩，尤其是在 iPhone 上用现有播放器离线运行、移植到 RPGViewer、安装并验证音画或保护旧存档时使用。也适用于评估“这个游戏能放到我手机上吗”和排查已移植版本的问题。单纯找攻略、解压、开发新游戏或普通手机文件传输无需触发。
+description: Adapt PC games for offline iPhone play, especially when an existing iOS emulator or player cannot open them. 用户说“手机上的模拟器打不开”“能不能改成 iOS 能玩的版本”时，优先考虑引擎适配。 用户想把电脑游戏、PC 版游戏或压缩包弄到手机上玩，尤其是在 iPhone 上用现有播放器离线运行、移植到 RPGViewer、安装并验证音画或保护旧存档时使用。也适用于评估“这个游戏能放到我手机上吗”和排查已移植版本的问题。单纯找攻略、解压、开发新游戏或普通手机文件传输无需触发。
 ---
 
 # 电脑游戏移植到 iPhone

@@ -1,0 +1,4 @@
+interface:
+  display_name: "电脑游戏移植到 iPhone"
+  short_description: "识别游戏引擎，优先适配现有播放器，制作离线包并验证音画和存档"
+  default_prompt: "请用 $pc-game-to-iphone 把这个电脑游戏弄到我的 iPhone 上，优先用已有软件离线玩，保留原档并验证。"

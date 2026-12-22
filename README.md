@@ -88,6 +88,13 @@ python3 -m unittest discover -s tests -v
 
 反馈时请提供引擎、播放器版本、操作步骤和脱敏后的错误信息。不要附游戏包、存档、密码、设备标识或个人路径。
 
+## 贡献者
+
+| 贡献者 | 贡献 |
+| --- | --- |
+| [MM-11-lab](https://github.com/MM-11-lab) | 发起项目，提出离线游玩的需求，在 iPhone 真机上测试并反馈问题。 |
+| [OpenAI Codex](https://github.com/codex)（AI 编程助手） | 协助设计移植方案，编写打包工具和网页启动器，参与测试与故障排查。 |
+
 ## 许可
 
 本项目代码与文档使用 [GPL-2.0-only](LICENSE)。AliceHub、xsystem4、字体和游戏内容各有其许可。本仓库不包含这些运行时和素材。生成目录供本地验证，公开分发前请逐项核对权利与许可要求。

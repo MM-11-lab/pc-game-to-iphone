@@ -76,6 +76,13 @@ Copy the complete folder to an authorized local player supporting JavaScript mod
 
 Confirm a cold start away from the computer, audible speech and music, touch input, background recovery and a full quit followed by loading a manual save. The included tests use synthetic files. Hardware validation requires a real device.
 
+## Contributors
+
+| Contributor | Contribution |
+| --- | --- |
+| [MM-11-lab](https://github.com/MM-11-lab) | Started the project, defined the goal of offline play, and tested the game on an iPhone to identify issues. |
+| [OpenAI Codex](https://github.com/codex) (AI coding assistant) | Helped design the port, write the packaging tools and web launcher, run tests, and troubleshoot issues. |
+
 ## License and reports
 
 Code and documentation are licensed under [GPL-2.0-only](LICENSE). The project ships no games, fonts, save data or engine binaries. Third-party components retain their own licenses. Check rights and distribution requirements separately before sharing generated folders.
